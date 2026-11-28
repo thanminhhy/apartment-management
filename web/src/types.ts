@@ -16,3 +16,15 @@ export interface Tenant {
   email?: string;
   note?: string;
 }
+
+/**payment states of an invoice */
+export type InvoiceStatus = "paid" | "unpaid" | "overdue";
+
+/** A monthly bill for a room */
+export interface Invoice {
+  id: number;
+  roomId: number;
+  billingMonth: string;
+  totalAmount: number;
+  status: InvoiceStatus;
+}
