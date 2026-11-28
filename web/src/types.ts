@@ -7,3 +7,12 @@ export interface Room {
   monthlyRent: number;
   isRented: boolean;
 }
+
+/** Detail information of a person who rents a room */
+export interface Tenant {
+  id: number;
+  fullName: string;
+  phoneNumber: string;
+  email?: string;
+  note?: string;
+}
