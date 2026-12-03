@@ -17,7 +17,7 @@ export interface Tenant {
   note?: string;
 }
 
-/**payment states of an invoice */
+/** Payment states of an invoice */
 export type InvoiceStatus = "paid" | "unpaid" | "overdue";
 
 /** A monthly bill for a room */
