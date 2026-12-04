@@ -45,6 +45,7 @@ Read `api/AGENTS.md` before working on the backend. It lists the first-party Nes
 - UI is grouped by feature under `web/src/features/<feature>/`.
 - Feature components are named exports with an exported `<Component>Props` interface. Files open with a one-line purpose comment, and components, props and types have JSDoc.
 - `verbatimModuleSyntax` requires `import type` for types, and `erasableSyntaxOnly` rules out enums and parameter properties; use string unions, as `InvoiceStatus` does.
+- Styling uses Tailwind CSS utility classes (Vite plugin `@tailwindcss/vite`, imported in `web/src/index.css`). Do not add per-component CSS files.
 
 ## Working agreement
 
