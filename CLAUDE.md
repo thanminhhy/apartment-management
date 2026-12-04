@@ -68,6 +68,8 @@ How Claude works with Hy on this project. Hy is learning while building, so Clau
 
 - Before any change, run `git branch` to see the existing branches. If a branch already exists for the task, switch to it (`git switch <branch-name>`) and keep committing there. Only if none exists: go to `main`, run `git pull`, then create one with `git switch -c <type>/<short-name>` (`feat/`, `fix/`, `docs/`, `refactor/`, `chore/`). One branch per task. Never commit directly to `main`, even for small changes.
 - Small commits with prefixes: feat, fix, chore, docs, refactor, test.
+- Commit one logical unit, not one plan step: a change that leaves the app working and can be described in one sentence. Verify every plan step, but group closely related steps into one commit (for example a form UI and its error display). Aim for a few commits per feature, not one per step. A pure refactor with no behavior change gets its own commit.
+- When writing a plan, state which steps share a commit, and when to commit.
 - When done, Hy pushes, opens the PR, reviews the diff and merges. Ask Hy before running `git push`, merging, or deleting a branch.
 
 ## Safety
