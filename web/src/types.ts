@@ -8,6 +8,9 @@ export interface Room {
   isRented: boolean;
 }
 
+/** Room data that has no `id` yet, e.g. a new room from the form before it is added to the list */
+export type NewRoomInput = Omit<Room, "id">;
+
 /** Detail information of a person who rents a room */
 export interface Tenant {
   id: number;
