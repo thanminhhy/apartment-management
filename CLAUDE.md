@@ -63,6 +63,7 @@ How Claude works with Hy on this project. Hy is learning while building, so Clau
 - Clear names (`calculateInvoiceTotal`, not `calc`). One job per function. No duplicated code. No `console.log` or commented-out code. Avoid `any`.
 - Each file starts with a 1-2 line comment saying what it does. Every function, method and component has JSDoc (purpose, params, return, errors thrown). Comment the WHY of business logic, not the obvious.
 - Show clear, readable error messages.
+- Before writing a new helper, check existing files (for example `web/src/features/` and any `utils/`) and installed packages in `package.json`. Reuse them instead of creating duplicates. Do not add a new library without asking Hy.
 
 ## Git
 
