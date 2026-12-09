@@ -52,14 +52,14 @@ Rules for every step:
 - **Check:** lint + build pass. Both inputs can return an error at the same time (the result can have both keys).
 - **Commit: now.** Commit 1 = Steps 1-3: `feat: add room form validation`. Tick Steps 1, 2, 3 in this commit.
 
-### - [ ] Step 4. Move the room list into `App` state
+### - [x] Step 4. Move the room list into `App` state
 
 - **Do:** keep `fakeRooms` as the initial value and create `const [rooms, setRooms] = useState<Room[]>(fakeRooms)`. Pass `rooms` to `RoomList`. Update the file comment and the JSDoc of `App`.
 - **Files:** change `web/src/App.tsx`.
 - **Check:** lint + build pass. `npm run dev`: the page still shows the same 3 rooms (101, 102, 103). Nothing looks different: this is a refactor.
 - **Commit: now.** Commit 2 = Step 4: `refactor: move room list into App state`. Tick Step 4 in this commit.
 
-### - [ ] Step 5. Create the `RoomForm` UI and show it above the list
+### - [x] Step 5. Create the `RoomForm` UI and show it above the list
 
 - **Do:**
   - Create `RoomForm` (named export) and `RoomFormProps` (`existingRooms: Room[]`, `onAddRoom: (input: NewRoomInput) => void`).
@@ -74,14 +74,14 @@ Rules for every step:
   - Clicking "Add room" or pressing Enter does **not** reload the page (what you typed is still there) and adds nothing yet.
 - **Commit: not yet.** Goes into commit 3 (after Step 7).
 
-### - [ ] Step 6. Show errors under the inputs on submit
+### - [x] Step 6. Show errors under the inputs on submit
 
 - **Do:** on submit call `validateRoomForm(values, existingRooms)`. If there are errors: save them in an `errors` state and show each one in red text **under** its input. Keep what the admin typed. Do not add the room.
 - **Files:** change `web/src/features/rooms/RoomForm.tsx`.
 - **Check:** lint + build pass. `npm run dev`: submit an empty form → both errors show under the inputs; the list still has 3 rooms. (Full error list: see "Manual test checklist".)
 - **Commit: not yet.** Goes into commit 3 (after Step 7).
 
-### - [ ] Step 7. Add the room on a valid submit and clear the form
+### - [x] Step 7. Add the room on a valid submit and clear the form
 
 - **Do:** if there are no errors: call `onAddRoom({ roomNumber: trimmed, monthlyRent: Number(rent), isRented })`, then reset the inputs to their defaults (empty, checkbox unchecked) and clear `errors`.
 - **Files:** change `web/src/features/rooms/RoomForm.tsx`.
