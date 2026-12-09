@@ -1,6 +1,6 @@
 // RoomForm UI component: a form where the admin types a new room's data
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import type { NewRoomInput, Room } from "../../types";
 import { validateRoomForm } from "./validateRoomForm";
@@ -23,6 +23,9 @@ const EMPTY_FORM_VALUES: RoomFormValues = {
   isRented: false,
 };
 
+/** How long the success popup stays on screen, in milliseconds */
+const SUCCESS_MESSAGE_DURATION_MS = 5000;
+
 /**
  * RoomForm is a React component with inputs for room number, monthly rent and rented status.
  * @param props.existingRooms - Rooms already in the list.
@@ -32,38 +35,61 @@ const EMPTY_FORM_VALUES: RoomFormValues = {
 export function RoomForm({ existingRooms, onAddRoom }: RoomFormProps) {
   const [values, setValues] = useState<RoomFormValues>(EMPTY_FORM_VALUES);
   const [errors, setErrors] = useState<RoomFormErrors>({});
+  const [successMessage, setSuccessMessage] = useState("");
+
+  // Close the popup by itself after a few seconds.
+  // The cleanup stops the old timer when a new message comes, so a new popup always stays the full time.
+  useEffect(() => {
+    if (successMessage === "") {
+      return;
+    }
+    const timerId = setTimeout(() => {
+      setSuccessMessage("");
+    }, SUCCESS_MESSAGE_DURATION_MS);
+    //Cleanup: stop the old timer when a new message comes or the component goes away, so a new popup always stays the full time
+    //It means clearTimeout will be called before the useEffect runs again. Or anything inside return() => .... will be called before useEffect runs again.
+    return () => clearTimeout(timerId); 
+  }, [successMessage]); //Run again when the message changes, so a new popup stays the full time
 
   /**
-   * Stores the typed room number.
+   * Stores the typed room number, clears only the room number error and closes the success popup.
    * @param event - Change event of the room number input.
    */
   function handleRoomNumberChange(event: ChangeEvent<HTMLInputElement>) {
     const roomNumber = event.target.value;
     setValues((current) => ({ ...current, roomNumber }));
+    // The admin is fixing this input, so its old error no longer helps; other errors stay
+    setErrors((current) => ({ ...current, roomNumber: undefined }));
+    setSuccessMessage("");
   }
 
   /**
-   * Stores the typed monthly rent as text (it is checked later, on submit).
+   * Stores the typed monthly rent as text (it is checked later, on submit),
+   * clears only the monthly rent error and closes the success popup.
    * @param event - Change event of the monthly rent input.
    */
   function handleMonthlyRentChange(event: ChangeEvent<HTMLInputElement>) {
     const monthlyRent = event.target.value;
     setValues((current) => ({ ...current, monthlyRent }));
+    setErrors((current) => ({ ...current, monthlyRent: undefined }));
+    setSuccessMessage("");
   }
 
   /**
-   * Stores whether the rented checkbox is ticked.
+   * Stores whether the rented checkbox is ticked and closes the success popup.
    * @param event - Change event of the rented checkbox.
    */
   function handleIsRentedChange(event: ChangeEvent<HTMLInputElement>) {
     const isRented = event.target.checked;
     setValues((current) => ({ ...current, isRented }));
+    // Any edit means the admin started a new room, so the old success popup is closed
+    setSuccessMessage("");
   }
 
   /**
    * Handles the form submit: stops the page reload and checks the values.
    * Invalid: shows errors and keeps the typed values, so the admin only fixes what is wrong.
-   * Valid: sends the new room to the parent and clears the form.
+   * Valid: sends the new room to the parent, clears the form and shows a success popup.
    * @param event - Submit event of the form.
    */
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -76,13 +102,15 @@ export function RoomForm({ existingRooms, onAddRoom }: RoomFormProps) {
       return;
     }
 
+    const roomNumber = values.roomNumber.trim();
     onAddRoom({
-      roomNumber: values.roomNumber.trim(),
+      roomNumber,
       monthlyRent: Number(values.monthlyRent),
       isRented: values.isRented,
     });
     setValues(EMPTY_FORM_VALUES);
     setErrors({});
+    setSuccessMessage(`Room ${roomNumber} added.`);
   }
 
   return (
@@ -141,6 +169,15 @@ export function RoomForm({ existingRooms, onAddRoom }: RoomFormProps) {
       >
         Add room
       </button>
+
+      {successMessage && (
+        <div
+          role="status"
+          className="fixed top-4 right-4 rounded-lg bg-green-600 px-4 py-3 text-white shadow-lg"
+        >
+          {successMessage}
+        </div>
+      )}
     </form>
   );
 }
