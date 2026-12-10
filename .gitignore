@@ -10,3 +10,5 @@ coverage/
 
 # Typescript build cache
 *.tsbuildinfo
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
